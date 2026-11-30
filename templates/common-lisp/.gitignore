@@ -1,0 +1,15 @@
+# Nix
+result
+result-*
+.direnv/
+
+# Common Lisp compilation output
+*.fasl
+*.fas
+*.dfsl
+*.dx64fsl
+*.lx64fsl
+.cache/
+
+# Local Quicklisp/Qlot state, if added later
+.qlot/

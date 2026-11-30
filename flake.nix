@@ -17,7 +17,7 @@
           builtins.mapAttrs (name: _: {
             path = ./templates/${name};
             description = let
-              flake = import ./templates/${name}/flake.nix {};
+              flake = import ./templates/${name}/flake.nix;
             in
               flake.description or "template: ${name}";
           })
