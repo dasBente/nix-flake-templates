@@ -6,6 +6,7 @@ A minimal Common Lisp project using SBCL, ASDF, and Nix. It provides:
 - a standalone executable built with ASDF's `program-op`
 - a FiveAM test suite exposed as `checks.tests`
 - a development shell with SBCL and all project dependencies
+- a `swank-server` helper for editor REPL/SLIME/Sly connections
 - a `run.lisp` entrypoint for development
 
 No Quicklisp installation is needed. Lisp dependencies come from the
@@ -43,6 +44,19 @@ the Nix wrapper first:
 (asdf:load-system "lisp-hello")
 (asdf:test-system "lisp-hello")
 ```
+
+For an editor-backed REPL, start a Swank server from the dev shell and connect
+to it with SLIME/Sly:
+
+```bash
+nix develop
+swank-server        # default: 127.0.0.1:4005
+# or: swank-server 4006
+# or: SWANK_PORT=4006 swank-server
+```
+
+The server listens on localhost only and stays in the foreground so it is easy
+to stop with `Ctrl-C`.
 
 ## Layout
 
